@@ -13,14 +13,10 @@ const About = () => {
         <h2 className="section-title">About Me</h2>
         <div className="about-text">
           <p>
-            I am currently a graduate master's student at Carnegie Mellon University, Pittsburgh, PA. I am pursuing the research track in the department of Mechanical Engineering (MSME-R)
+            I am currently a graduate master's student at Carnegie Mellon University, Pittsburgh, PA. I am pursuing the research track in the department of Mechanical Engineering (MSME-R) focussed on Physical Intelligence under the guidance of Professor Katia Sycara, and with interests in mechatronic and systems design, robot learning.
           </p>
           <p>
-            I completed my undergraduate studies from IIT Bombay, graduating with a Honors in the Department of Mechanical Engineering. My academic journey has been driven by a
-            passion for robotics, autonomous systems, and computational methods.
-          </p>
-          <p>
-            At IITB, I was researcher at the Autonomous Robots & Multi-robot Systems Lab under the guidance of {" "}
+            I completed my undergraduate studies from IIT Bombay, graduating with a Honors in the Department of Mechanical Engineering. At IITB, I was researcher at the Autonomous Robots & Multi-robot Systems Lab under the guidance of {" "}
             <a
               href="https://www.sc.iitb.ac.in/~asinha/Pages/"
               target="_blank"
@@ -37,9 +33,7 @@ const About = () => {
               Late Professor Anirban Guha
             </a>, worked on real-time algorithms for
             autonomous mobile manipulators and decentralised reinforcement
-            learning for path planning. I have also conducted research at the
-            Technical University of Denmark on object detection for maritime
-            vessel classification using YOLOv9.
+            learning for path planning. 
           </p>
           {/* <p>
             Beyond academics, I am actively involved in student organizations

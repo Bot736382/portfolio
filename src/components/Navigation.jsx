@@ -69,8 +69,12 @@ const Navigation = () => {
                 onFocus={(event) => {
                   if (event.currentTarget.matches(":focus-visible")) setPreview(item.path);
                 }}
-                onBlur={() => setPreview(null)}
-                onClick={() => setPreview(null)}
+                onBlur={(event) => {
+                  if (!menuRef.current.contains(event.relatedTarget)) setPreview(null);
+                }}
+                onClick={() => {
+                  if (item.newTab) setPreview(null);
+                }}
               >
                 {item.label}
               </NavLink>
