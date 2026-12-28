@@ -20,7 +20,6 @@ const HomePage = () => {
             <div className="footer-links">
               <Link to="/">Home</Link>
               <Link to="/education">Education</Link>
-              <Link to="/research">Research</Link>
               <Link to="/projects">Projects</Link>
               <Link to="/gallery">Gallery</Link>
             </div>

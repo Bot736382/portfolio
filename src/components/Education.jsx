@@ -1,10 +1,14 @@
 import React from "react";
+import cmuPhoto from "../../Education_images/CMU.jpeg";
+import iitbPhoto from "../../Education_images/IITB-1.jpeg";
+import dtuPhoto from "../../Education_images/DTU.jpg";
 
 const Education = () => {
   const education = [
     {
       degree: "Masters in Mechanical Engineering (MSME-R)",
       institution: "Carnegie Mellon University",
+      photo: cmuPhoto,
       location: "Pittsburgh, USA",
       period: "August 2026 - Present",
       description:
@@ -14,6 +18,7 @@ const Education = () => {
     {
       degree: "B.Tech in Mechanical Engineering, with Honors",
       institution: "Indian Institute of Technology Bombay",
+      photo: iitbPhoto,
       location: "Mumbai, India",
       period: "Nov 2022 - Jun 2026",
       description:
@@ -27,6 +32,7 @@ const Education = () => {
     {
       degree: "Exchange Semester",
       institution: "Technical University of Denmark (DTU)",
+      photo: dtuPhoto,
       location: "Copenhagen, Denmark",
       period: "Jan 2025 - Jun 2025",
       description:
@@ -72,6 +78,7 @@ const Education = () => {
             <div key={index} className="timeline-item">
               <div className="timeline-marker"></div>
               <div className="timeline-content">
+                {edu.photo && <img className="campus-photo" src={edu.photo} alt="" loading="lazy" />}
                 <div className="timeline-header">
                   <h3>{edu.degree}</h3>
                   <span className="timeline-period">{edu.period}</span>

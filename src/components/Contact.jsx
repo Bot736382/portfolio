@@ -151,7 +151,6 @@ const Contact = () => {
             <div className="footer-links">
               <a href="/">Home</a>
               <a href="/education">Education</a>
-              <a href="/research">Research</a>
               <a href="/projects">Projects</a>
             </div>
           </div>

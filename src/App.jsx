@@ -1,10 +1,9 @@
 import React from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import "./App.css";
 import Navigation from "./components/Navigation";
 import HomePage from "./pages/HomePage";
 import EducationPage from "./pages/EducationPage";
-import ResearchPage from "./pages/ResearchPage";
 import ProjectsPage from "./pages/ProjectsPage";
 import ContactPage from "./pages/ContactPage";
 import PhotoGallery from "./pages/PhotoGallery";
@@ -18,7 +17,7 @@ function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/education" element={<EducationPage />} />
-            <Route path="/research" element={<ResearchPage />} />
+            <Route path="/research" element={<Navigate to="/" replace />} />
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/gallery" element={<PhotoGallery />} />
             {/* <Route path="/skills" element={<SkillsPage />} /> */}

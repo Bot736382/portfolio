@@ -1,6 +1,31 @@
-import React from "react";
+import { useRef, useState } from "react";
+
+const linkLabels = { github: "GitHub", demo: "Demo", paper: "Paper", report: "Report", site: "Site" };
+
+function ProjectLinks({ project }) {
+  return (
+    <div className="project-links">
+      {Object.entries(linkLabels).map(([key, label]) => {
+        const href = project.links[key];
+        return href && href !== "#" && (
+          <a key={key} className="project-link" href={href} target="_blank" rel="noopener noreferrer">
+            {label}
+          </a>
+        );
+      })}
+    </div>
+  );
+}
 
 const Projects = () => {
+  const dialog = useRef(null);
+  const [selected, setSelected] = useState(null);
+
+  function openProject(project) {
+    setSelected(project);
+    dialog.current.showModal();
+  }
+
   const projects = [
     {
       title: "Cooperative Manipulation Using Multi-Robot MPC",
@@ -9,8 +34,8 @@ const Projects = () => {
         "Developed real-time Model Predictive Control strategies for cooperative object transport using two autonomous mobile manipulators. Built a physics-based simulation achieving less than 3% RMS trajectory tracking error. Currently exploring decentralized reinforcement learning for cooperative path planning.",
       technologies: [
         "MPC",
-        "Robotics",
         "Reinforcement Learning",
+        "Robotics",
         "Multi-Agent Systems",
       ],
       links: {
@@ -142,10 +167,10 @@ const Projects = () => {
       },
     },
     {
-      title: "UAV Design for Mars Operations",
+      title: "UAV Airfoil Design for Mars Operations",
       category: "Course Project",
       description:
-        "Designed a conceptual UAV for Martian atmospheric conditions based on NASA's Ingenuity helicopter. Optimized airfoil and wing structures, increasing payload capacity by 173% and flight time by 124%. Achieved horizontal flight speeds of up to 12 m/s.",
+        "Designed and optimized a UAV for Martian atmospheric conditions using Blade Element Momentum (BEM) and Lifting-Line Theory. Optimized rotor and wing configurations to improve aerodynamic efficiency, increasing payload capacity by 173% and flight time by 124%.",
       technologies: ["MATLAB", "CAD", "Aerodynamics"],
       links: {
         github: null,
@@ -176,142 +201,85 @@ const Projects = () => {
         <h2 className="section-title">Projects</h2>
 
         <div className="projects-grid">
-          {projects.map((project, index) => {
-            const primaryLink = [
-              project.links.github,
-              project.links.demo,
-              project.links.paper,
-              project.links.report,
-              project.links.site,
-            ].find((link) => link && link !== "#");
+          {projects.map((project) => (
+            <div key={project.title} className="project-card">
+              <div className="project-thumbnail" aria-hidden="true" />
+              {project.links.site && project.links.site !== "#" && (
+                <a
+                  className="project-site-link"
+                  href={project.links.site}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open website for ${project.title} in a new tab`}
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3" />
+                  </svg>
+                </a>
+              )}
+              <div className="project-category">
+                {project.category}
+              </div>
 
-            return (
-              <div key={index} className="project-card">
-                {/* Top-right external link icon */}
-                {primaryLink && (
+              <h3 className="project-title">
+                <button type="button" className="project-open" aria-haspopup="dialog" onClick={() => openProject(project)}>
+                  {project.title}
+                </button>
+              </h3>
+
+              <p className="project-description">
+                {project.description}
+              </p>
+
+              <div className="project-tech">
+                {project.technologies.map((tech, idx) => (
+                  <span key={idx} className="tech-tag">
+                    {tech}
+                  </span>
+                ))}
+                </div>
+
+                {project.links.github && project.links.github !== "#" && (
                   <a
-                    className="project-link-icon"
-                    href={primaryLink}
+                    className="project-github-link"
+                    href={project.links.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Open ${project.title} link`}
+                    aria-label={`View ${project.title} on GitHub`}
                   >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <path
-                        d="M15 3h6v6"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <path
-                        d="M10 14L21 3"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
+                    <svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true">
+                      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 018 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
                     </svg>
                   </a>
                 )}
-
-                <div className="project-category">
-                  {project.category}
-                </div>
-
-                <h3 className="project-title">
-                  {project.title}
-                </h3>
-
-                <p className="project-description">
-                  {project.description}
-                </p>
-
-                <div className="project-tech">
-                  {project.technologies.map((tech, idx) => (
-                    <span key={idx} className="tech-tag">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="project-links">
-                  {project.links.github &&
-                    project.links.github !== "#" && (
-                      <a
-                        href={project.links.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="project-link"
-                      >
-                        GitHub
-                      </a>
-                    )}
-
-                  {project.links.demo &&
-                    project.links.demo !== "#" && (
-                      <a
-                        href={project.links.demo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="project-link"
-                      >
-                        Demo
-                      </a>
-                    )}
-
-                  {project.links.paper &&
-                    project.links.paper !== "#" && (
-                      <a
-                        href={project.links.paper}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="project-link"
-                      >
-                        Paper
-                      </a>
-                    )}
-
-                  {project.links.report &&
-                    project.links.report !== "#" && (
-                      <a
-                        href={project.links.report}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="project-link"
-                      >
-                        Report
-                      </a>
-                    )}
-
-                  {project.links.site &&
-                    project.links.site !== "#" && (
-                      <a
-                        href={project.links.site}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="project-link"
-                      >
-                        Site
-                      </a>
-                    )}
-                </div>
               </div>
-            );
-          })}
+          ))}
         </div>
       </div>
+      <dialog
+        className="project-dialog"
+        ref={dialog}
+        aria-labelledby="project-detail-title"
+        onClick={(event) => {
+          if (event.target === dialog.current) dialog.current.close();
+        }}
+      >
+        <div className="project-detail">
+          <button type="button" className="project-close" onClick={() => dialog.current.close()} aria-label="Close project details">×</button>
+          {selected && (
+            <>
+              <span className="project-category">{selected.category}</span>
+              <h2 id="project-detail-title">{selected.title}</h2>
+              <p>{selected.description}</p>
+              <h3>Technologies</h3>
+              <div className="project-tech">
+                {selected.technologies.map(tech => <span key={tech} className="tech-tag">{tech}</span>)}
+              </div>
+              <ProjectLinks project={selected} />
+            </>
+          )}
+        </div>
+      </dialog>
     </section>
   );
 };

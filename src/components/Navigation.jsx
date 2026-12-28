@@ -5,7 +5,6 @@ import "@fontsource/bricolage-grotesque/latin-700.css";
 const navItems = [
   { path: "/", label: "Home" },
   { path: "/education", label: "Education" },
-  { path: "/research", label: "Research" },
   { path: "/projects", label: "Projects" },
   { path: "/gallery", label: "Gallery" },
 ];
