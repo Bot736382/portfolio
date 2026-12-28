@@ -1304,9 +1304,10 @@ body {
   }
 
   .about-portrait {
-    float: right;
-    width: min(39%, 14rem);
-    margin: -0.5rem 0 1rem 1.25rem;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin: 0 0 1.5rem;
   }
 
   .section-title {
