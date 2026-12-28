@@ -1,4 +1,5 @@
 import React from "react";
+import portrait from "../../Main.jpeg";
 
 const About = () => {
   return (
@@ -6,8 +7,8 @@ const About = () => {
       <div className="container about-content">
         <img
           className="about-portrait"
-          src="/20250608_111848.jpg"
-          alt="Manan Mehta standing beside a turbine rotor"
+          src={portrait}
+          alt="Manan Mehta"
         />
         <h2 className="section-title">About Me</h2>
         <div className="about-text">
