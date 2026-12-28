@@ -691,9 +691,6 @@ body:has(.project-dialog[open]) { overflow: hidden; }
 /* Photo Gallery Section */
 .photo-gallery {
   min-height: calc(100vh - 80px);
-  background:
-    radial-gradient(circle at top left, rgba(196, 18, 48, 0.08), transparent 30%),
-    var(--bg-color);
 }
 
 .gallery-header {
