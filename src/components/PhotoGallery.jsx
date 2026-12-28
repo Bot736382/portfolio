@@ -5,7 +5,7 @@ const styles = {
     minHeight: "calc(100vh - 80px)",
     padding: "4rem 0",
     background:
-      "radial-gradient(circle at top left, rgba(196, 18, 48, 0.10), transparent 28%), linear-gradient(180deg, #ffffff 0%, #fafafa 100%)",
+      "radial-gradient(circle at top left, rgba(196, 18, 48, 0.10), transparent 28%), var(--bg-color)",
   },
   container: {
     maxWidth: "1200px",
@@ -19,7 +19,7 @@ const styles = {
   kicker: {
     display: "inline-block",
     marginBottom: "0.75rem",
-    color: "var(--cmu-red)",
+    color: "var(--primary-color)",
     fontSize: "0.85rem",
     fontWeight: 700,
     letterSpacing: "0.16em",
@@ -40,8 +40,8 @@ const styles = {
     padding: "3rem",
     borderRadius: "24px",
     background:
-      "radial-gradient(circle at top right, rgba(196, 18, 48, 0.14), transparent 28%), linear-gradient(135deg, #ffffff 0%, #f7f3f4 100%)",
-    border: "1px solid rgba(196, 18, 48, 0.12)",
+      "radial-gradient(circle at top right, rgba(196, 18, 48, 0.14), transparent 28%), var(--bg-secondary)",
+    border: "1px solid var(--border-color)",
     boxShadow: "0 20px 60px rgba(0, 0, 0, 0.08)",
   },
   content: {
@@ -56,7 +56,7 @@ const styles = {
     padding: "0.35rem 0.9rem",
     borderRadius: "999px",
     background: "rgba(196, 18, 48, 0.1)",
-    color: "var(--cmu-red)",
+    color: "var(--primary-color)",
     fontSize: "0.78rem",
     fontWeight: 700,
     letterSpacing: "0.12em",
@@ -82,13 +82,13 @@ const styles = {
   statBox: {
     padding: "1rem",
     borderRadius: "16px",
-    background: "rgba(255, 255, 255, 0.75)",
+    background: "var(--bg-color)",
     border: "1px solid rgba(196, 18, 48, 0.1)",
   },
   statLabel: {
     display: "block",
     marginBottom: "0.35rem",
-    color: "var(--cmu-red)",
+    color: "var(--primary-color)",
     fontSize: "0.85rem",
     letterSpacing: "0.08em",
     textTransform: "uppercase",
