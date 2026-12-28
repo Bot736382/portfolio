@@ -188,23 +188,23 @@ const Projects = () => {
         site: null,
       },
     },
-    {
-      title: "AI and IoT in Smart Manufacturing",
-      thumbnail: null,
-      category: "Course Project",
-      description:
-        "Co-authored a technical term paper investigating the integration of artificial intelligence and IoT in Industry 4.0. Evaluated machine learning techniques, wireless sensor networks, cloud infrastructure, and automotive applications in smart manufacturing.",
-      technologies: [
-        "Artificial Intelligence",
-        "IoT",
-        "Industry 4.0",
-        "Smart Manufacturing",
-      ],
-      links: {
-        github: null,
-        site: null,
-      },
-    },
+    // {
+    //   title: "AI and IoT in Smart Manufacturing",
+    //   thumbnail: null,
+    //   category: "Course Project",
+    //   description:
+    //     "Co-authored a technical term paper investigating the integration of artificial intelligence and IoT in Industry 4.0. Evaluated machine learning techniques, wireless sensor networks, cloud infrastructure, and automotive applications in smart manufacturing.",
+    //   technologies: [
+    //     "Artificial Intelligence",
+    //     "IoT",
+    //     "Industry 4.0",
+    //     "Smart Manufacturing",
+    //   ],
+    //   links: {
+    //     github: null,
+    //     site: null,
+    //   },
+    // },
   ];
 
   return (
