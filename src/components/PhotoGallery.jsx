@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import cmu from "../../Education_images/CMU.jpeg";
 import iitb from "../../Education_images/IITB-1.jpeg";
 import dtu from "../../Education_images/DTU.jpg";
@@ -21,14 +21,54 @@ const collection = Object.entries(files)
     caption: path.split("/").pop().replace(/\.[^.]+$/, "").replace(/[-_]+/g, " "),
   }));
 
-const photos = collection.length ? collection : campuses;
+function shufflePhotos(items, seed) {
+  const shuffled = [...items];
+  let state = seed;
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    state = (Math.imul(1664525, state) + 1013904223) >>> 0;
+    const j = Math.floor((state / 2 ** 32) * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
 
-const columns = Array.from({ length: Math.min(3, photos.length) }, () => []);
-photos.forEach((photo, position) => {
-  columns[position % columns.length].push({ ...photo, position });
-});
+// Start from sorted paths so the same files always produce the same shuffle.
+const photos = collection.length ? shufflePhotos(collection, 930) : campuses;
+
+function arrangePhotos(grid) {
+  const cards = Array.from(grid.children);
+  const styles = getComputedStyle(grid);
+  const gap = parseFloat(styles.columnGap);
+  const heights = Array(Math.min(3, cards.length)).fill(0);
+  if (cards.length > 1) heights[1] = parseFloat(getComputedStyle(cards[1]).marginTop);
+  const sizes = cards.map(card => {
+    const image = card.firstElementChild;
+    return image.naturalWidth
+      ? card.getBoundingClientRect().width * image.naturalHeight / image.naturalWidth
+      : card.getBoundingClientRect().width;
+  });
+
+  cards.forEach((card, position) => {
+    const column = position < heights.length ? position : heights.indexOf(Math.min(...heights));
+    card.style.gridColumn = `${column + 1} / span 1`;
+    const offset = position === 1 ? 0 : heights[column];
+    card.style.setProperty("--photo-top", offset + "px");
+    heights[column] += sizes[position] + gap;
+  });
+  grid.style.setProperty("--gallery-height", Math.max(...heights) - gap + "px");
+}
 
 export default function PhotoGallery() {
+  const grid = useRef(null);
+
+  useLayoutEffect(() => {
+    const element = grid.current;
+    const observer = new ResizeObserver(() => arrangePhotos(element));
+    for (const card of element.children) observer.observe(card);
+    arrangePhotos(element);
+    return () => observer.disconnect();
+  }, []);
+
   const viewer = useRef(null);
   const [index, setIndex] = useState(0);
 
@@ -48,26 +88,21 @@ export default function PhotoGallery() {
           <h1>Gallery</h1>
           <span>{photos.length} {photos.length === 1 ? "photo" : "photos"}</span>
         </header>
-        <div className="gallery-grid">
-          {columns.map((column, columnIndex) => (
-            <div className="gallery-column" key={columnIndex}>
-              {column.map(({ src, caption, position }) => (
-                <button
-                  className="gallery-card"
-                  key={src}
-                  style={{ order: position }}
-                  aria-label={`Enlarge ${caption}`}
-                  onClick={() => {
-                    setIndex(position);
-                    viewer.current.showModal();
-                  }}
-                >
-                  <img src={src} alt="" loading={position < 3 ? "eager" : "lazy"} />
-                  {/* Uncomment when naming - name */}
-                  {/* <span>{caption}</span> */}
-                </button>
-              ))}
-            </div>
+        <div className="gallery-grid" ref={grid}>
+          {photos.map(({ src, caption }, position) => (
+            <button
+              className="gallery-card"
+              key={src}
+              aria-label={`Enlarge ${caption}`}
+              onClick={() => {
+                setIndex(position);
+                viewer.current.showModal();
+              }}
+            >
+              <img src={src} alt="" loading={position < 3 ? "eager" : "lazy"} />
+              {/* Uncomment when naming - name */}
+              {/* <span>{caption}</span> */}
+            </button>
           ))}
         </div>
       </div>

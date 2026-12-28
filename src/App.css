@@ -711,26 +711,16 @@ body:has(.project-dialog[open]) { overflow: hidden; }
 }
 
 .gallery-grid {
-  display: flex;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
-}
-
-.gallery-column {
-  flex: 1;
-  min-width: 0;
-}
-
-.gallery-column:nth-child(2) {
-  padding-top: clamp(2rem, 5vw, 5rem);
 }
 
 @media (max-width: 760px) {
   .gallery-grid {
+    display: flex;
     flex-direction: column;
-  }
-
-  .gallery-column {
-    display: contents;
   }
 }
 
@@ -753,8 +743,17 @@ body:has(.project-dialog[open]) { overflow: hidden; }
 }
 
 @media (min-width: 761px) {
-  .gallery-card + .gallery-card {
-    margin-top: 1.25rem;
+  .gallery-grid {
+    height: var(--gallery-height);
+  }
+
+  .gallery-card {
+    position: absolute;
+    top: var(--photo-top);
+  }
+
+  .gallery-card:nth-child(2) {
+    margin-top: clamp(2rem, 5vw, 5rem);
   }
 }
 
