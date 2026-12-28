@@ -1306,7 +1306,6 @@ body {
   .about-portrait {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 9;
     margin: 0 0 1.5rem;
   }
 
