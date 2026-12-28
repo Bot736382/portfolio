@@ -1,10 +1,20 @@
-import React, { useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import "@fontsource/bricolage-grotesque/latin-700.css";
+
+const navItems = [
+  { path: "/", label: "Home" },
+  { path: "/education", label: "Education" },
+  { path: "/research", label: "Research" },
+  { path: "/projects", label: "Projects" },
+  { path: "/gallery", label: "Gallery" },
+];
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const location = useLocation();
+  const [preview, setPreview] = useState(null);
+  const menuRef = useRef(null);
+  const { pathname } = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -15,90 +25,55 @@ const Navigation = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close mobile menu when route changes
-  useEffect(() => {
-    setIsMobileMenuOpen(false);
-  }, [location.pathname]);
+  useLayoutEffect(() => {
+    const menu = menuRef.current;
+    const target = menu.querySelector(".pill-target");
 
-  // Prevent body scroll when mobile menu is open
-  useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
-    return () => {
-      document.body.style.overflow = "unset";
+    const positionPill = () => {
+      menu.style.setProperty("--pill-x", `${target?.offsetLeft ?? 0}px`);
+      menu.style.setProperty("--pill-width", `${target?.offsetWidth ?? 0}px`);
     };
-  }, [isMobileMenuOpen]);
 
-  const navItems = [
-    { path: "/", label: "Home" },
-    { path: "/education", label: "Education" },
-    { path: "/research", label: "Research" },
-    { path: "/projects", label: "Projects" },
-    { path: "/gallery", label: "Gallery" },
-    // { path: "/contact", label: "Contact" },
-  ];
+    positionPill();
+    const observer = new ResizeObserver(positionPill);
+    observer.observe(menu);
+    menu.querySelectorAll("a").forEach((link) => observer.observe(link));
+    return () => observer.disconnect();
+  }, [pathname, preview]);
 
   return (
-    <nav className={`navigation ${isScrolled ? "scrolled" : ""}`}>
+    <nav className={`navigation ${isScrolled ? "scrolled" : ""}`} aria-label="Main">
       <div className="nav-container">
         <Link to="/" className="nav-logo">
-          Manan's Portfolio
+          Manan Mehta
         </Link>
-
-        {/* Hamburger Icon */}
-        <button
-          className={`hamburger ${isMobileMenuOpen ? "active" : ""}`}
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          aria-label="Toggle menu"
+        <ul
+          className="nav-menu"
+          ref={menuRef}
+          onPointerLeave={() => setPreview(null)}
         >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-
-        {/* Desktop Menu */}
-        <ul className="nav-menu desktop-menu">
           {navItems.map((item) => (
             <li key={item.path}>
-              <Link
+              <NavLink
                 to={item.path}
-                className={location.pathname === item.path ? "active" : ""}
+                end
+                className={({ isActive }) =>
+                  (preview ? preview === item.path : isActive) ? "pill-target" : ""
+                }
+                onPointerEnter={(event) => {
+                  if (event.pointerType === "mouse") setPreview(item.path);
+                }}
+                onFocus={(event) => {
+                  if (event.currentTarget.matches(":focus-visible")) setPreview(item.path);
+                }}
+                onBlur={() => setPreview(null)}
+                onClick={() => setPreview(null)}
               >
                 {item.label}
-              </Link>
+              </NavLink>
             </li>
           ))}
         </ul>
-
-        {/* Mobile Sidebar */}
-        <div className={`mobile-sidebar ${isMobileMenuOpen ? "open" : ""}`}>
-          <div className="mobile-sidebar-header">
-            <h3>Menu</h3>
-          </div>
-          <ul className="mobile-menu">
-            {navItems.map((item) => (
-              <li key={item.path}>
-                <Link
-                  to={item.path}
-                  className={location.pathname === item.path ? "active" : ""}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Overlay */}
-        {isMobileMenuOpen && (
-          <div
-            className="mobile-overlay"
-            onClick={() => setIsMobileMenuOpen(false)}
-          />
-        )}
       </div>
     </nav>
   );

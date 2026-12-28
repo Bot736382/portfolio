@@ -1,21 +1,17 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import Hero from "../components/Hero";
 import About from "../components/About";
 
 const HomePage = () => {
   return (
     <div className="page">
-      <Hero />
       <About />
       <footer className="footer">
         <div className="footer-content">
           <div className="footer-section">
             <h3>Manan Mehta</h3>
             <p>
-              B.Tech with Honors in Mechanical Engineering at IIT Bombay.
-              Passionate about autonomous robotics, computer vision, and
-              developing intelligent systems for real-world applications.
+              Passionate about autonomous robotics, intelligent control, reinforcement learning, and computer vision, with a focus on developing intelligent systems that interact with the physical world.
             </p>
           </div>
 
