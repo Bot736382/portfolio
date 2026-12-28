@@ -1,12 +1,14 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import "@fontsource/bricolage-grotesque/latin-700.css";
+import cvUrl from "../../current CV/MANAN_CV_FINAL_YEAR_CMU.pdf?url";
 
 const navItems = [
   { path: "/", label: "Home" },
   { path: "/education", label: "Education" },
   { path: "/projects", label: "Projects" },
   { path: "/gallery", label: "Gallery" },
+  { path: cvUrl, label: "My CV", newTab: true },
 ];
 
 const Navigation = () => {
@@ -55,6 +57,8 @@ const Navigation = () => {
             <li key={item.path}>
               <NavLink
                 to={item.path}
+                target={item.newTab ? "_blank" : undefined}
+                rel={item.newTab ? "noopener noreferrer" : undefined}
                 end
                 className={({ isActive }) =>
                   (preview ? preview === item.path : isActive) ? "pill-target" : ""
