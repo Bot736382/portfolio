@@ -1,4 +1,4 @@
-# Manan's Academic Portfolio
+# Manan's Portfolio
 
 A professional, modern academic portfolio website built with React and Vite. Features a clean, responsive design with smooth animations and an academic-focused layout.
 
