@@ -724,10 +724,6 @@ body:has(.project-dialog[open]) { overflow: hidden; }
   padding-top: clamp(2rem, 5vw, 5rem);
 }
 
-.gallery-column:nth-child(3) {
-  padding-top: 1.5rem;
-}
-
 @media (max-width: 760px) {
   .gallery-grid {
     flex-direction: column;
