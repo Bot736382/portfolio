@@ -246,34 +246,46 @@ body {
 }
 
 .education-timeline {
-  position: relative;
-  padding-left: 3rem;
-}
-
-.education-timeline::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background: var(--cmu-red);
+  --timeline-offset: 3rem;
+  --timeline-gap: 3rem;
+  padding-left: var(--timeline-offset);
 }
 
 .timeline-item {
   position: relative;
-  margin-bottom: 3rem;
+  margin-bottom: var(--timeline-gap);
+}
+
+.timeline-item:not(:first-child)::before,
+.timeline-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--timeline-offset));
+  transform: translateX(-50%);
+  width: 3px;
+  background: var(--cmu-red);
+}
+
+.timeline-item:not(:first-child)::before {
+  top: calc(-1 * var(--timeline-gap));
+  bottom: 50%;
+}
+
+.timeline-item:not(:last-child)::after {
+  top: 50%;
+  bottom: 0;
 }
 
 .timeline-marker {
   position: absolute;
-  left: -3.5rem;
-  width: 20px;
-  height: 20px;
+  z-index: 1;
+  top: 50%;
+  left: calc(-1 * var(--timeline-offset));
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
   background: var(--cmu-red);
-  border: 4px solid var(--bg-color);
   border-radius: 50%;
-  box-shadow: 0 0 0 4px var(--bg-secondary);
 }
 
 .timeline-content {
@@ -356,11 +368,14 @@ body {
 }
 
 .achievements li::before {
-  content: '✓';
+  content: '';
   position: absolute;
-  left: 0;
-  color: var(--primary-color);
-  font-weight: bold;
+  top: calc(0.5rem + 0.5lh);
+  left: 0.125rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--primary-color);
+  transform: translateY(-50%) rotate(45deg);
 }
 
 /* Research Section */
@@ -1299,11 +1314,7 @@ body:has(.gallery-viewer[open]) {
   }
   
   .education-timeline {
-    padding-left: 2rem;
-  }
-  
-  .timeline-marker {
-    left: -2.4rem;
+    --timeline-offset: 2rem;
   }
   
   .about-highlights {
