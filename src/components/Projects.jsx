@@ -29,6 +29,7 @@ const Projects = () => {
   const projects = [
     {
       title: "Cooperative Manipulation Using Multi-Robot MPC",
+      thumbnail: null,
       category: "Research Project",
       description:
         "Developed real-time Model Predictive Control strategies for cooperative object transport using two autonomous mobile manipulators. Built a physics-based simulation achieving less than 3% RMS trajectory tracking error. Currently exploring decentralized reinforcement learning for cooperative path planning.",
@@ -45,6 +46,7 @@ const Projects = () => {
     },
     {
       title: "Maritime Vessel Detection Using YOLOv9",
+      thumbnail: null,
       category: "Research Project",
       description:
         "Developed an end-to-end YOLOv9 object detection pipeline for maritime vessels at DTU. Applied transfer learning and containerized training environments to optimize detection performance. Conducted error analysis to identify limitations in small-vessel detection.",
@@ -62,6 +64,8 @@ const Projects = () => {
     },
     {
       title: "Miniaturized 3-Axis CNC Milling Machine",
+      thumbnail: "projects/cnc.jpeg",
+      thumbnailBackground: "white",
       category: "Research Project",
       description:
         "Co-built a 3-axis CNC milling machine within a ₹4,000 budget. Designed and fabricated linear motion stages, developed a custom G-Code parser, and implemented feedforward motor control on a Tiva C microcontroller to achieve sub-millimeter accuracy.",
@@ -79,6 +83,7 @@ const Projects = () => {
     },
     {
       title: "Electronic Control Unit for IITB Racing",
+      thumbnail: null,
       category: "Team Project",
       description:
         "Developed control, communication, and data acquisition subsystems for a Formula Student electric racecar. Implemented torque vectoring, traction control, real-time state machines, and CAN communication. Part of the Formula Bharat 2024 overall winning EV team.",
@@ -96,6 +101,7 @@ const Projects = () => {
     },
     {
       title: "Pose Estimation and Control of TurtleBot",
+      thumbnail: "projects/turtlebot3.jpeg",
       category: "Course Project",
       description:
         "Implemented Extended Kalman Filter (EKF) to estimate the 2D pose of a mobile robot. Used trilateration from three landmarks in Gazebo simulation and implemented closed-loop feedback control for tracking various reference trajectories.",
@@ -107,6 +113,7 @@ const Projects = () => {
     },
     {
       title: "Neural Network-Based Pressure Field Prediction",
+      thumbnail: null,
       category: "Machine Learning Project",
       description:
         "Developed a multilayer perceptron to predict fluid pressure fields using over 15,000 velocity data points derived from RANS equations. Trained a neural network with five hidden layers and over 1,800 parameters, achieving 95% reported prediction accuracy.",
@@ -124,6 +131,7 @@ const Projects = () => {
     },
     {
       title: "Battery Management System Design",
+      thumbnail: null,
       category: "Team Project",
       description:
         "Designed a modular Battery Management System PCB incorporating cell voltage and temperature monitoring, passive cell balancing, and over-discharge protection. Implemented SPI communication between multiple boards for synchronized measurement and control.",
@@ -140,6 +148,7 @@ const Projects = () => {
     },
     {
       title: "Microdroplet Generator",
+      thumbnail: null,
       category: "Research Project",
       description:
         "Manufactured a PDMS master device using micro-milling to create a millipede-style microdroplet generator. Achieved generation of over 12,000 one-microliter droplets using immiscible fluids, water and HFE7500.",
@@ -157,6 +166,7 @@ const Projects = () => {
     },
     {
       title: "CFD Solver for Lid-Driven Cavity Flow",
+      thumbnail: null,
       category: "Course Project",
       description:
         "Developed a 2D incompressible Navier-Stokes solver using the Finite Volume Method. Implemented a Central Difference Scheme for spatial discretization and optimized the pressure solver through LU factorization and forward/backward substitution.",
@@ -168,6 +178,7 @@ const Projects = () => {
     },
     {
       title: "UAV Airfoil Design for Mars Operations",
+      thumbnail: null,
       category: "Course Project",
       description:
         "Designed and optimized a UAV for Martian atmospheric conditions using Blade Element Momentum (BEM) and Lifting-Line Theory. Optimized rotor and wing configurations to improve aerodynamic efficiency, increasing payload capacity by 173% and flight time by 124%.",
@@ -179,6 +190,7 @@ const Projects = () => {
     },
     {
       title: "AI and IoT in Smart Manufacturing",
+      thumbnail: null,
       category: "Course Project",
       description:
         "Co-authored a technical term paper investigating the integration of artificial intelligence and IoT in Industry 4.0. Evaluated machine learning techniques, wireless sensor networks, cloud infrastructure, and automotive applications in smart manufacturing.",
@@ -203,7 +215,19 @@ const Projects = () => {
         <div className="projects-grid">
           {projects.map((project) => (
             <div key={project.title} className="project-card">
-              <div className="project-thumbnail" aria-hidden="true" />
+              <div className="project-thumbnail">
+                {project.thumbnail && (
+                  <img
+                    src={project.thumbnail}
+                    style={project.thumbnailBackground && {
+                      objectFit: "contain",
+                      backgroundColor: project.thumbnailBackground,
+                    }}
+                    alt=""
+                    loading="lazy"
+                  />
+                )}
+              </div>
               {project.links.site && project.links.site !== "#" && (
                 <a
                   className="project-site-link"
