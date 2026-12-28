@@ -1,186 +1,101 @@
-import React from "react";
+import { useRef, useState } from "react";
+import cmu from "../../Education_images/CMU.jpeg";
+import iitb from "../../Education_images/IITB-1.jpeg";
+import dtu from "../../Education_images/DTU.jpg";
 
-const styles = {
-  section: {
-    minHeight: "calc(100vh - 80px)",
-    padding: "4rem 0",
-    background:
-      "radial-gradient(circle at top left, rgba(196, 18, 48, 0.10), transparent 28%), var(--bg-color)",
-  },
-  container: {
-    maxWidth: "1200px",
-    margin: "0 auto",
-    padding: "0 2rem",
-  },
-  header: {
-    textAlign: "center",
-    marginBottom: "2rem",
-  },
-  kicker: {
-    display: "inline-block",
-    marginBottom: "0.75rem",
-    color: "var(--primary-color)",
-    fontSize: "0.85rem",
-    fontWeight: 700,
-    letterSpacing: "0.16em",
-    textTransform: "uppercase",
-  },
-  intro: {
-    maxWidth: "760px",
-    margin: "0 auto",
-    color: "var(--text-light)",
-    fontSize: "1.05rem",
-    lineHeight: 1.8,
-  },
-  card: {
-    position: "relative",
-    overflow: "hidden",
-    maxWidth: "980px",
-    margin: "0 auto",
-    padding: "3rem",
-    borderRadius: "24px",
-    background:
-      "radial-gradient(circle at top right, rgba(196, 18, 48, 0.14), transparent 28%), var(--bg-secondary)",
-    border: "1px solid var(--border-color)",
-    boxShadow: "0 20px 60px rgba(0, 0, 0, 0.08)",
-  },
-  content: {
-    position: "relative",
-    zIndex: 2,
-    maxWidth: "560px",
-  },
-  badge: {
-    display: "inline-flex",
-    alignItems: "center",
-    marginBottom: "1rem",
-    padding: "0.35rem 0.9rem",
-    borderRadius: "999px",
-    background: "rgba(196, 18, 48, 0.1)",
-    color: "var(--primary-color)",
-    fontSize: "0.78rem",
-    fontWeight: 700,
-    letterSpacing: "0.12em",
-    textTransform: "uppercase",
-  },
-  title: {
-    color: "var(--primary-color)",
-    fontSize: "clamp(1.8rem, 4vw, 2.6rem)",
-    lineHeight: 1.1,
-    marginBottom: "1rem",
-  },
-  text: {
-    color: "var(--text-light)",
-    fontSize: "1.05rem",
-    lineHeight: 1.8,
-  },
-  stats: {
-    display: "grid",
-    gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-    gap: "1rem",
-    marginTop: "2rem",
-  },
-  statBox: {
-    padding: "1rem",
-    borderRadius: "16px",
-    background: "var(--bg-color)",
-    border: "1px solid rgba(196, 18, 48, 0.1)",
-  },
-  statLabel: {
-    display: "block",
-    marginBottom: "0.35rem",
-    color: "var(--primary-color)",
-    fontSize: "0.85rem",
-    letterSpacing: "0.08em",
-    textTransform: "uppercase",
-  },
-  statValue: {
-    color: "var(--text-color)",
-    fontWeight: 600,
-  },
-  orb: {
-    position: "absolute",
-    borderRadius: "50%",
-    filter: "blur(1px)",
-    opacity: 0.85,
-  },
-};
+const campuses = [
+  { src: cmu, caption: "Carnegie Mellon University" },
+  { src: iitb, caption: "IIT Bombay" },
+  { src: dtu, caption: "Technical University of Denmark" },
+];
 
-const PhotoGallery = () => {
+const files = import.meta.glob("../../Gallery/**/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}", {
+  eager: true,
+  import: "default",
+});
+
+const collection = Object.entries(files)
+  .sort(([a], [b]) => a.localeCompare(b, "en", { numeric: true }))
+  .map(([path, src]) => ({
+    src,
+    caption: path.split("/").pop().replace(/\.[^.]+$/, "").replace(/[-_]+/g, " "),
+  }));
+
+const photos = collection.length ? collection : campuses;
+
+const columns = Array.from({ length: Math.min(3, photos.length) }, () => []);
+photos.forEach((photo, position) => {
+  columns[position % columns.length].push({ ...photo, position });
+});
+
+export default function PhotoGallery() {
+  const viewer = useRef(null);
+  const [index, setIndex] = useState(0);
+
+  function move(step) {
+    setIndex(current => (current + step + photos.length) % photos.length);
+  }
+
+  function handleKey(event) {
+    if (event.key === "ArrowLeft") move(-1);
+    if (event.key === "ArrowRight") move(1);
+  }
+
   return (
-    <section id="gallery" style={styles.section}>
-      <div style={styles.container}>
-        <div style={styles.header}>
-          <span style={styles.kicker}>Photo Gallery</span>
-          <h1 className="section-title">Coming Soon</h1>
-          
-        </div>
-
-        <div style={styles.card}>
-          <div
-            style={{
-              ...styles.orb,
-              width: "220px",
-              height: "220px",
-              top: "-60px",
-              right: "-40px",
-              background: "rgba(196, 18, 48, 0.14)",
-            }}
-            aria-hidden="true"
-          />
-          <div
-            style={{
-              ...styles.orb,
-              width: "140px",
-              height: "140px",
-              bottom: "40px",
-              right: "130px",
-              background: "rgba(109, 110, 113, 0.1)",
-            }}
-            aria-hidden="true"
-          />
-          <div
-            style={{
-              ...styles.orb,
-              width: "90px",
-              height: "90px",
-              top: "42px",
-              right: "300px",
-              background: "rgba(196, 18, 48, 0.08)",
-            }}
-            aria-hidden="true"
-          />
-
-          <div style={styles.content}>
-            <span style={styles.badge}>Under Construction</span>
-            <h3 style={styles.title}>Collage layout in progress</h3>
-
-            {/*
-            <div style={styles.stats} aria-label="Gallery status">
-              <div style={styles.statBox}>
-                <strong style={styles.statLabel}>Layout</strong>
-                <span style={styles.statValue}>Responsive collage</span>
-              </div>
-              <div style={styles.statBox}>
-                <strong style={styles.statLabel}>View</strong>
-                <span style={styles.statValue}>Tap to enlarge</span>
-              </div>
-              <div style={styles.statBox}>
-                <strong style={styles.statLabel}>Status</strong>
-                <span style={styles.statValue}>Coming soon</span>
-              </div>
+    <section className="photo-gallery" id="gallery">
+      <div className="container">
+        <header className="gallery-header">
+          <h1>Gallery</h1>
+          <span>{photos.length} {photos.length === 1 ? "photo" : "photos"}</span>
+        </header>
+        <div className="gallery-grid">
+          {columns.map((column, columnIndex) => (
+            <div className="gallery-column" key={columnIndex}>
+              {column.map(({ src, caption, position }) => (
+                <button
+                  className="gallery-card"
+                  key={src}
+                  style={{ order: position }}
+                  aria-label={`Enlarge ${caption}`}
+                  onClick={() => {
+                    setIndex(position);
+                    viewer.current.showModal();
+                  }}
+                >
+                  <img src={src} alt="" loading={position < 3 ? "eager" : "lazy"} />
+                  {/* Uncomment when naming - name */}
+                  {/* <span>{caption}</span> */}
+                </button>
+              ))}
             </div>
-            */}
-          </div>
+          ))}
         </div>
       </div>
+      <dialog
+        className="gallery-viewer"
+        ref={viewer}
+        aria-label="Photo viewer"
+        onKeyDown={handleKey}
+        onClick={event => {
+          if (event.target === viewer.current) viewer.current.close();
+        }}
+      >
+        <button className="gallery-close" aria-label="Close" onClick={() => viewer.current.close()}>×</button>
+        <img src={photos[index].src} alt={photos[index].caption} />
+        <div className="gallery-controls">
+          {photos.length > 1 && (
+            <button aria-label="Previous photo" onClick={() => move(-1)}>←</button>
+          )}
+          <span aria-live="polite">
+            {/* Uncomment when naming - name */}
+            {/* {photos[index].caption} · */}
+            {index + 1} / {photos.length}
+          </span>
+          {photos.length > 1 && (
+            <button aria-label="Next photo" onClick={() => move(1)}>→</button>
+          )}
+        </div>
+      </dialog>
     </section>
   );
-};
-
-export default PhotoGallery;
-
-/*
-Previous photo gallery implementation preserved conceptually here.
-The previous collage/lightbox version was removed from the active render to
-fix syntax issues, but the gallery route and future gallery intent remain.
-*/
+}
